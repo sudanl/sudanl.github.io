@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
     <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta http-equiv="x-ua-compatible" content="ie=edge">
     <title>Shudong Liu</title>
     <meta name="generator" content="Jekyll v3.9.0" />
@@ -406,7 +406,7 @@
             padding: 1.5rem;
             contain: content;
         }
-       .sidebar-about>h2 {
+       .sidebar-about > h1 {
             margin-top: 0;
         }
        .sidebar-nav>ul {
@@ -442,7 +442,7 @@
             margin-top: 0;
         }
     
-        /* 导航栏相关样式 */
+        /* 固定定位 */
        .fixed-top {
             position: fixed;
             top: 0;
@@ -450,29 +450,7 @@
             width: 100%;
             z-index: 2;
         }
-       .navbar>.content {
-            padding-top: 0;
-            padding-bottom: 0;
-            min-height: 0;
-            height: 0;
-            color: #bbb;
-        }
-       .nav-btn-bar {
-            margin-left: -.875rem;
-            height: 0;
-        }
-       .nav-btn {
-            display: inline-block;
-            padding: 1.75rem.875rem;
-            border-bottom: none;
-            color: #bbb!important;
-        }
-        @media screen and (min-width: 64em) {
-            #_menu {
-                display: none;
-            }
-        }
-    
+
         /* 特定元素交互样式 */
         hy-push-state a,
        .a {
@@ -561,6 +539,116 @@
        .lead {
             margin-left: -1rem;
             margin-right: -1rem;
+        }
+
+        /* 小屏幕上将侧栏作为页头，联系方式始终可直接访问 */
+        .sidebar-about small {
+            display: none;
+        }
+        @media screen and (max-width: 63.999em) {
+            html {
+                font-size: clamp(100%, 0.8rem + 1vw, 112.5%);
+                line-height: 1.6;
+                -webkit-text-size-adjust: 100%;
+                text-size-adjust: 100%;
+            }
+            body {
+                margin: 0;
+            }
+            hy-push-state,
+            hy-drawer {
+                display: block;
+            }
+            .sidebar {
+                min-height: 0;
+                text-align: left;
+            }
+            .sidebar-bg {
+                left: 0;
+                width: 100%;
+                background-position: center 45%;
+            }
+            .sidebar-bg.sidebar-overlay::after {
+                background: rgba(10, 28, 44, 0.6);
+            }
+            .sidebar-sticky,
+            .content {
+                width: 100%;
+                max-width: 42rem;
+                margin: 0 auto;
+                padding: 1.25rem 5vw;
+                overflow-wrap: anywhere;
+            }
+            .sidebar-sticky {
+                display: grid;
+                grid-template-columns: clamp(4rem, 21vw, 7rem) minmax(0, 1fr);
+                column-gap: 4vw;
+            }
+            .sidebar-about {
+                display: contents;
+            }
+            .sidebar-about > .no-hover {
+                grid-row: 1 / 4;
+                align-self: center;
+            }
+            .avatar {
+                display: block;
+                width: 100%;
+                height: auto;
+                aspect-ratio: 1;
+                margin: 0;
+            }
+            .page > header {
+                display: none;
+            }
+            .sidebar-about > h1 {
+                margin-bottom: 0.3rem;
+                font-size: clamp(1.35rem, 7vw, 2rem);
+            }
+            .sidebar-about h1 a {
+                border: 0;
+            }
+            .sidebar-about small {
+                display: inline;
+                white-space: nowrap;
+            }
+            .sidebar-nav.heading {
+                margin: 0;
+                font-size: 0.875rem;
+            }
+            .sidebar-nav ul {
+                margin: 0;
+            }
+            .sidebar-social ul {
+                display: flex;
+                margin: 0.25rem 0 -0.5rem -0.5rem;
+                flex-wrap: wrap;
+            }
+            .sidebar-social > ul > li > a {
+                display: grid;
+                place-items: center;
+                width: 2.75rem;
+                height: 2.75rem;
+                font-size: 1.1rem;
+                padding: 0;
+                border: 0;
+            }
+            .content {
+                padding-bottom: 2rem;
+            }
+            .page h2 {
+                margin: 2rem 0 0.75rem;
+                font-size: 1.4rem;
+            }
+            #recent-publications small {
+                display: block;
+                font-size: 0.9rem;
+                color: #666;
+            }
+            #recent-publications + ul > li + li,
+            #experience + ul > li + li {
+                margin-top: 1rem;
+            }
         }
     </style>
 
@@ -659,22 +747,60 @@
     <![endif]
 
 <body>
-    <div class="navbar fixed-top">
-        <div class="content">
-            <div class="nav-btn-bar"> <span class="sr-only">Jump to:</span> <a id="_menu" class="nav-btn no-hover"
-                    href="#_navigation"> <span class="sr-only">Navigation</span> <span class="icon-menu"></span> </a>
-            </div>
-        </div>
-    </div>
-    <hr class="sr-only" hidden />
     <hy-push-state replace-ids="_main"
         link-selector="a[href]:not([href*='/assets/']):not(.external):not(.no-push-state)" duration="250"
         script-selector="script:not([type^='math/tex'])" prefetch>
+        <hy-drawer class="" align="left" threshold="10" touch-events prevent-default>
+            <header id="_sidebar" class="sidebar" role="banner">
+                <div class="sidebar-bg sidebar-overlay"
+                    style="background-color:rgb(25,55,71);background-image:url(./assets/img/back.jpg)"></div>
+                <div class="sidebar-sticky">
+                    <div class="sidebar-about"> <a class="no-hover" tabindex="-1"> <img
+                                src="./assets/img/profile.jpg" class="avatar" alt="Shudong Liu" re-ignore /> </a>
+                        <h1><a href="https://sudanl.github.io/">Shudong Liu <small class="smaller-text">(刘树东)</small></a></h1>
+                    </div>
+                    <nav class="sidebar-nav heading" role="navigation"> <span class="sr-only">Navigation:</span>
+                        <ul>
+                            <li style="color: #fff;"> <i class="fa fa-map-marker" aria-hidden="true"></i> Macau SAR
+                            <li style="color: #fff;"> Ph.D. candidate at NLP<sup>2</sup>CT Lab
+                            <li style="color: #fff;"> University of Macau
+                        </ul>
+                    </nav>
+                    <div class="sidebar-social"> <span class="sr-only">Social:</span>
+                        <ul>
+                            <li> <a href="mailto:nlp2ct.shudong@gmail.com" title="Email">
+                                    <svg class="icon" aria-hidden="true">
+                                        <use xlink:href="#icon-huabanfuben"></use>
+                                    </svg>
+                                    <span class="sr-only">Email</span> </a>
+
+                            <li> <a href="https://www.linkedin.com/in/shudong-liu-323284201/" title="LinkedIn">
+                                    <svg class="icon" aria-hidden="true">
+                                        <use xlink:href="#icon-LinkedIN"></use>
+                                    </svg>
+                                    <span class="sr-only">LinkedIn</span> </a>
+
+                            <li> <a href="https://scholar.google.com/citations?user=A9yXT9cAAAAJ"
+                                    title="Google-scholar">
+                                    <svg class="icon" aria-hidden="true">
+                                        <use xlink:href="#icon-google-scholar"></use>
+                                    </svg>
+                                    <span class="sr-only">Google-scholar</span> </a>
+                            <li> <a href="https://twitter.com/shudong_liu" title="Twiter">
+                                        <svg class="icon" aria-hidden="true">
+                                            <use xlink:href="#icon-twiterHover"></use>
+                                        </svg>
+                                        <span class="sr-only">Twiter</span> </a>
+                        </ul>
+                    </div>
+                </div>
+            </header>
+        </hy-drawer>
         <main id="_main" class="content fade-in layout-page" role="main" data-color="rgb(79,177,186)"
             data-theme-color="rgb(25,55,71)" data-image="./assets/img/back.jpg" data-overlay>
             <article class="page" role="article">
                 <header>
-                    <h1 class="page-title">Shudong Liu <small class="smaller-text">(刘树东)</small></h1>
+                    <p class="h1 page-title">Shudong Liu <small class="smaller-text">(刘树东)</small></p>
                     <div class="hr pb0"></div>
                 </header>
                 <p>Hi! I am a PhD candidate of Computer Science in <a
@@ -822,53 +948,6 @@
                     <hr class="sr-only" />
             </footer>
         </main>
-        <hy-drawer class="" align="left" threshold="10" touch-events prevent-default>
-            <header id="_sidebar" class="sidebar" role="banner">
-                <div class="sidebar-bg sidebar-overlay"
-                    style="background-color:rgb(25,55,71);background-image:url(./assets/img/back.jpg)"></div>
-                <div class="sidebar-sticky">
-                    <div class="sidebar-about"> <a class="no-hover" tabindex="-1"> <img
-                                src="./assets/img/profile.jpg" class="avatar" alt="Shudong Liu" re-ignore /> </a>
-                        <h2 class="h1"><a href="https://sudanl.github.io/" >Shudong Liu</a></h2>
-                        <p class=""> 
-                    </div>
-                    <nav class="sidebar-nav heading" role="navigation"> <span class="sr-only">Navigation:</span>
-                        <ul>
-                            <li style="color: #fff;"> <i class="fa fa-map-marker" aria-hidden="true"></i> Macau SAR   
-                            <li style="color: #fff;"> Ph.D. candidate at NLP<sup>2</sup>CT Lab
-                            <li style="color: #fff;"> University of Macau
-                        </ul>
-                    </nav>
-                    <div class="sidebar-social"> <span class="sr-only">Social:</span>
-                        <ul>
-                            <li> <a href="mailto:nlp2ct.shudong@gmail.com" title="Email">
-                                    <svg class="icon" aria-hidden="true">
-                                        <use xlink:href="#icon-huabanfuben"></use>
-                                    </svg>
-                                    <span class="sr-only">Email</span> </a>
-
-                            <li> <a href="https://www.linkedin.com/in/shudong-liu-323284201/" title="LinkedIn">
-                                    <svg class="icon" aria-hidden="true">
-                                        <use xlink:href="#icon-LinkedIN"></use>
-                                    </svg>
-                                    <span class="sr-only">LinkedIn</span> </a>
-
-                            <li> <a href="https://scholar.google.com/citations?user=A9yXT9cAAAAJ"
-                                    title="Google-scholar">
-                                    <svg class="icon" aria-hidden="true">
-                                        <use xlink:href="#icon-google-scholar"></use>
-                                    </svg>
-                                    <span class="sr-only">Google-scholar</span> </a>
-                            <li> <a href="https://twitter.com/shudong_liu" title="Twiter">
-                                        <svg class="icon" aria-hidden="true">
-                                            <use xlink:href="#icon-twiterHover"></use>
-                                        </svg>
-                                        <span class="sr-only">Twiter</span> </a>
-                        </ul>
-                    </div>
-                </div>
-            </header>
-        </hy-drawer>
         <hr class="sr-only" hidden />
     </hy-push-state>
     <script>window.loadJSDeferred(document.getElementById('_hrefJS').href);</script>
